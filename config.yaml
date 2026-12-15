@@ -9,6 +9,161 @@ jobs:
   max_posts_per_run: 20          # leftovers post on the next run, so a busy day never floods the channel
   accept_plain_remote: true      # post jobs whose location says only "Remote"
 
+  # Only these role types are posted (case-insensitive, matched on the job title):
+  #   FDE: Forward Deployed Engineer roles
+  #   Gen AI: Generative AI / GenAI / LLM engineer roles
+  #   Agentic AI: AI agent and agentic roles
+  ai_title_keywords:
+    - "forward[- ]deployed"
+    - "\\bFDE\\b"
+    - "generative"
+    - "\\bgen[- ]?ai\\b"
+    - "\\bLLMs?\\b"
+    - "agentic"
+    - "\\bagents?\\b"
+  exclude_title_keywords:
+    - "account executive"
+    - "sales development"
+    - "\\bSDR\\b"
+    - "\\bBDR\\b"
+    - "recruiter"
+    - "paralegal"
+    # ordinary "agent" jobs that have nothing to do with AI
+    - "(customer|client|member|patient|support|service|insurance|real estate|travel|leasing|claims|call center|booking|ticket|sales|field|escrow|border|special) agents?"
+    - "agents? (of record|associate)"
+
+  # Left empty on purpose: AI-first companies also post only the roles above.
+  ai_company_title_keywords: []
+
+  # ── Company career boards (free, near-instant) ──
+  # slug = the part of the careers URL after the board domain,
+  #   e.g. job-boards.greenhouse.io/anthropic  -> anthropic
+  #        jobs.lever.co/palantir             -> palantir
+  #        jobs.ashbyhq.com/openai            -> openai
+  # ai_company: true  -> post all technical roles, not only AI-titled ones
+  # h1b_name: "..."  -> the legal name in USCIS H-1B data, if it differs (e.g. Cursor -> Anysphere)
+  companies:
+    greenhouse:
+      - {slug: anthropic,   name: Anthropic,    ai_company: true}
+      - {slug: scaleai,     name: Scale AI,     ai_company: true}
+      - {slug: databricks,  name: Databricks}
+      - {slug: xai,         name: xAI,          ai_company: true}
+      - {slug: deepmind,    name: Google DeepMind, ai_company: true, h1b_name: Google}
+      - {slug: togetherai,  name: Together AI,  ai_company: true}
+      - {slug: gleanwork,   name: Glean,        ai_company: true}
+      - {slug: stripe,      name: Stripe}
+      - {slug: airbnb,      name: Airbnb}
+      - {slug: figma,       name: Figma}
+      - {slug: discord,     name: Discord}
+      - {slug: reddit,      name: Reddit}
+      - {slug: pinterest,   name: Pinterest}
+      - {slug: dropbox,     name: Dropbox}
+      - {slug: cloudflare,  name: Cloudflare}
+      - {slug: datadog,     name: Datadog}
+      - {slug: instacart,   name: Instacart}
+      - {slug: robinhood,   name: Robinhood}
+      - {slug: coinbase,    name: Coinbase}
+      - {slug: gitlab,      name: GitLab}
+      - {slug: mongodb,     name: MongoDB}
+      - {slug: samsara,     name: Samsara}
+      - {slug: brex,        name: Brex}
+    lever:
+      - {slug: palantir,    name: Palantir}
+      - {slug: mistral,     name: Mistral AI,   ai_company: true}
+      - {slug: spotify,     name: Spotify}
+      - {slug: plaid,       name: Plaid}
+    ashby:
+      - {slug: openai,      name: OpenAI,       ai_company: true}
+      - {slug: cohere,      name: Cohere,       ai_company: true}
+      - {slug: perplexity,  name: Perplexity,   ai_company: true}
+      - {slug: elevenlabs,  name: ElevenLabs,   ai_company: true}
+      - {slug: langchain,   name: LangChain,    ai_company: true}
+      - {slug: harvey,      name: Harvey,       ai_company: true}
+      - {slug: sierra,      name: Sierra,       ai_company: true}
+      - {slug: anysphere,   name: Cursor (Anysphere), ai_company: true, h1b_name: Anysphere}
+      - {slug: decagon,     name: Decagon,      ai_company: true}
+      - {slug: replit,      name: Replit,       ai_company: true}
+      - {slug: notion,      name: Notion}
+      - {slug: ramp,        name: Ramp}
+      - {slug: linear,      name: Linear}
+
+  # ── Free job APIs ──
+  # Each runs no more often than every_minutes, to stay inside free limits.
+  apis:
+    adzuna:                     # needs ADZUNA_APP_ID + ADZUNA_APP_KEY secrets (free signup)
+      enabled: true
+      every_minutes: 60
+      queries: ["AI engineer", "machine learning engineer", "LLM", "generative AI"]
+    usajobs:                    # needs USAJOBS_API_KEY + USAJOBS_EMAIL secrets (free signup)
+      enabled: true
+      every_minutes: 120
+      queries: ["artificial intelligence", "machine learning"]
+    remoteok:                   # no key needed
+      enabled: true
+      every_minutes: 30
+    hn_whos_hiring:             # monthly Hacker News "Who is hiring?" thread, no key needed
+      enabled: true
+      every_minutes: 30
+
+visa:
+  # Every job alert gets a "🛂 Visa" line, read from the posting:
+  #   yes     = posting says visa sponsorship is available
+  #   no      = posting says no sponsorship / must not need sponsorship
+  #   citizen = US citizens only, security clearance, ITAR, federal jobs
+  #   mixed   = posting says both (ask the recruiter)
+  #   unknown = posting doesn't say. The employer's H-1B approval count from
+  #             USCIS data is shown instead (see data/ in the README)
+  # List statuses here to stop posting those jobs at all, e.g. [no, citizen].
+  # Left empty because many learners are citizens or green-card holders.
+  hide_statuses: []
+
+news:
+  max_items_per_section: 6
+  max_per_source: 2
+  lookback_hours: 26
+  sections:
+    ai_news:
+      title: "🤖 AI News"
+      webhook_env: DISCORD_WEBHOOK_AI_NEWS
+      color: 0x7C3AED
+      feeds:
+        - https://techcrunch.com/category/artificial-intelligence/feed/
+        - https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+        - https://venturebeat.com/category/ai/feed/
+        - https://www.technologyreview.com/topic/artificial-intelligence/feed
+        - https://news.google.com/rss/search?q=%22AI%22+OR+%22OpenAI%22+OR+%22Anthropic%22+when:1d&hl=en-US&gl=US&ceid=US:en
+    job_market:
+      title: "🇺🇸 US Job Market"
+      webhook_env: DISCORD_WEBHOOK_JOB_MARKET
+      color: 0x2563EB
+      feeds:
+        - https://news.google.com/rss/search?q=%22jobs+report%22+OR+%22unemployment+rate%22+OR+%22hiring%22+US+when:1d&hl=en-US&gl=US&ceid=US:en
+        - https://news.google.com/rss/search?q=tech+layoffs+OR+%22tech+hiring%22+when:1d&hl=en-US&gl=US&ceid=US:en
+        - https://news.google.com/rss/search?q=H-1B+OR+%22work+visa%22+OR+OPT+jobs+when:1d&hl=en-US&gl=US&ceid=US:en
+        - https://news.google.com/rss/search?q=%22AI+jobs%22+OR+%22AI+skills%22+hiring+when:1d&hl=en-US&gl=US&ceid=US:en
+
+  # Optional: with an ANTHROPIC_API_KEY secret, Claude picks the stories that
+  # matter most to job-seeking learners and adds a one-line "why it matters".
+  # Without the key the digest is a clean list of headlines.
+  ai_summary_model: claude-haiku-5-5
+
+digest:
+  brand: "LLM Axis"
+  # Google Form where learners subscribe or unsubscribe. Posted in Discord once a day.
+  subscribe_form_url: "https://forms.gle/REPLACE_ME"
+  email_subject: "LLM Axis Daily: AI news, US job market & new AI jobs ({date})"
+  include_jobs_in_email: 8       # newest AI jobs from the last 24h, added to the email
+# ─────────────────────────────────────────────────────────────
+#  LLM Axis · Discord feed config
+#  Edit this file to add companies, keywords or news feeds.
+#  After any change to the company lists, run the "Check sources"
+#  workflow once to confirm every slug works.
+# ─────────────────────────────────────────────────────────────
+
+jobs:
+  max_posts_per_run: 20          # leftovers post on the next run, so a busy day never floods the channel
+  accept_plain_remote: true      # post jobs whose location says only "Remote"
+
   # Applied to every job title. A job matches if ANY include term appears
   # and NO exclude term appears (case-insensitive).
   ai_title_keywords:

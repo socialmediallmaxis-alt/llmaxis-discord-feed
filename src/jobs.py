@@ -280,10 +280,27 @@ BOARD_FETCHERS = {"greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby":
 
 
 # ── discord formatting ───────────────────────────────────────
+def to_unix(iso: str | None) -> int | None:
+    if not iso:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    ts = int(dt.timestamp())
+    return ts if ts <= int(now_utc().timestamp()) + 3600 else None
+
+
 def job_embed(j: Job) -> dict:
     fields = [{"name": "📍 Location", "value": trunc(j.location or "Not listed", 200), "inline": True}]
     if j.salary:
         fields.append({"name": "💰 Pay", "value": trunc(j.salary, 100), "inline": True})
+    posted_unix = to_unix(j.posted)
+    if posted_unix:
+        # Discord shows this as "5 minutes ago" in each reader's own time, and keeps it up to date
+        fields.append({"name": "🕒 Posted", "value": f"<t:{posted_unix}:R>", "inline": True})
     fields.append({"name": "🔎 Source", "value": j.source, "inline": True})
     if j.visa:
         fields.append({"name": "🛂 Visa", "value": trunc(j.visa, 1000), "inline": False})
@@ -406,6 +423,22 @@ def main():
             newly_seeded.add(j.source_key)
     if newly_seeded:
         log(f"seeded {len(newly_seeded)} new source(s) silently: {', '.join(sorted(newly_seeded))}")
+
+    # only alert on roles posted in the last max_age_minutes (default 30)
+    max_age = jcfg.get("max_age_minutes", 30)
+    if max_age:
+        cutoff = int(now_utc().timestamp()) - int(max_age) * 60
+        kept, too_old = [], 0
+        for j in fresh:
+            ts = to_unix(j.posted)
+            if ts is not None and ts < cutoff:
+                seen[j.id] = now       # older than the window: remember it, never post it
+                too_old += 1
+            else:
+                kept.append(j)
+        if too_old:
+            log(f"skipped {too_old} new role(s) posted more than {max_age} minutes ago")
+        fresh = kept
 
     fresh.sort(key=lambda j: j.posted or "")
     cap = jcfg.get("max_posts_per_run", 20)

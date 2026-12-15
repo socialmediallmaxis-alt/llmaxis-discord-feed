@@ -1,0 +1,26 @@
+name: Test job alerts
+
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "How many sample jobs to post (1-10)"
+        default: "5"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Post sample jobs to Discord
+        working-directory: src
+        env:
+          DISCORD_WEBHOOK_JOBS: ${{ secrets.DISCORD_WEBHOOK_JOBS }}
+          COUNT: ${{ inputs.count }}
+        run: python test_post.py

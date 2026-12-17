@@ -219,7 +219,8 @@ news:
       feeds:
         - https://techcrunch.com/category/artificial-intelligence/feed/
         - https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
-        - https://venturebeat.com/category/ai/feed/
+        - https://arstechnica.com/ai/feed/
+        - https://the-decoder.com/feed/
         - https://www.technologyreview.com/topic/artificial-intelligence/feed
         - https://news.google.com/rss/search?q=%22AI%22+OR+%22OpenAI%22+OR+%22Anthropic%22+when:1d&hl=en-US&gl=US&ceid=US:en
     job_market:

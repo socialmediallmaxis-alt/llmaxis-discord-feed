@@ -85,11 +85,15 @@ class TitleFilter:
         self.include = c(cfg.get("ai_title_keywords"))
         self.exclude = c(cfg.get("exclude_title_keywords"))
         self.ai_co = c(cfg.get("ai_company_title_keywords"))
+        self.weak = c(cfg.get("weak_title_keywords"))
+        self.ai_context = re.compile(r"\bAI\b|\bLLMs?\b|\bML\b|machine learning", re.I)
 
     def __call__(self, title: str, ai_company: bool = False) -> bool:
         if any(p.search(title) for p in self.exclude):
             return False
         if any(p.search(title) for p in self.include):
+            return True
+        if any(p.search(title) for p in self.weak) and (ai_company or self.ai_context.search(title)):
             return True
         return ai_company and any(p.search(title) for p in self.ai_co)
 

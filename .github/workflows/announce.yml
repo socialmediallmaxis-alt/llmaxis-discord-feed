@@ -1,0 +1,21 @@
+name: Post announcement
+
+on:
+  workflow_dispatch: {}      # run by hand; posts announcement.md to the job-alerts channel once
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Post announcement.md to Discord
+        working-directory: src
+        env:
+          DISCORD_WEBHOOK_JOBS: ${{ secrets.DISCORD_WEBHOOK_JOBS }}
+        run: python announce.py

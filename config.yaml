@@ -8,9 +8,9 @@
 jobs:
   max_posts_per_run: 20          # leftovers post on the next run, so a busy day never floods the channel
   accept_plain_remote: true      # post jobs whose location says only "Remote"
-  max_age_minutes: 30            # only post roles that went live in the last 30 minutes
+  max_age_minutes: 60            # only post roles that went live in the last hour
 
-  # Roles are matched to what the LLM Axis Gen AI & Agentic AI Program teaches
+  # Developer roles matched to what the LLM Axis Gen AI & Agentic AI Program teaches
   # (LLM apps, prompt engineering, RAG, memory, agents, MCP, LangChain/LangGraph,
   # Streamlit/FastAPI, deployment) plus Forward Deployed Engineer roles.
   # Case-insensitive, matched on the job title.
@@ -37,18 +37,34 @@ jobs:
     - "agentic"
     - "multi[- ]agent"
     - "AI agents?"
+  # Non-developer AI roles a program graduate is eligible for: AI solutions /
+  # sales / customer engineers, AI deployment & implementation consultants,
+  # AI product & program managers, AI success managers, AI enablement and
+  # developer-advocate roles. They need an AI word in the title too.
+  non_developer_title_keywords:
+    - "solutions? (architect|engineer|consultant|lead|specialist)"
+    - "sales engineer|customer engineer|technical solutions"
+    - "(deployment|implementation) (consultant|manager|specialist|strategist|lead|engineer)"
+    - "professional services|success manager|customer success"
+    - "product manager|program manager|technical account manager"
+    - "enablement|transformation|developer advocate|evangelist"
+    - "business analyst|data analyst|\\bAI analyst"
+    - "strategist|accelerator|forward deployed"
+  ai_context_keywords:
+    - "\\bAI\\b|\\bgen[- ]?ai\\b|generative|\\bLLMs?\\b|agentic|\\bagents?\\b|forward[- ]deployed"
   # "Agent" on its own only counts at AI-first companies or next to "AI"/"LLM",
   # because elsewhere it often means security or support software.
   weak_title_keywords:
     - "\\bagents?\\b"
   exclude_title_keywords:
-    # not engineering roles
-    - "account executive|sales|\\bSDR\\b|\\bBDR\\b|recruit|paralegal|legal|counsel"
-    - "marketing|customer success|go[- ]to[- ]market|\\bGTM\\b|partnership|finance|accountant"
-    - "designer|content|copywriter|policy|communications|analyst|product manage"
-    - "strategist|investment|delivery lead|deployment lead"
-    # roles above the program's level
-    - "\\b(staff|principal|distinguished|director|vp|vice president|head of|chief)\\b|\\bmanager\\b"
+    # roles the program doesn't lead to
+    - "account executive|sales development|\\bSDR\\b|\\bBDR\\b|sales specialist|seller|sales representative|client partner"
+    - "recruit|paralegal|legal|counsel|accountant|accounting|people business partner"
+    - "marketing|go[- ]to[- ]market|\\bGTM\\b|partnership|alliances|operations|demand planning"
+    - "designer|content|copywriter|policy|enforcement|trust (and|&) safety|communications"
+    # roles above the program's level (people managers, staff+ and executives)
+    - "\\b(staff|principal|distinguished|director|vp|vice president|head of|chief)\\b"
+    - "engineering manager|senior manager|group product manager|^(sr\\.? |senior )?manager\\b|\\bmanager (of|\\d)"
     # model research and infrastructure (not taught in the program)
     - "research|\\bPhD\\b|scientist|pre-?training|post-?training|fine-?tuning|reinforcement learning|\\bRL\\b"
     - "inference|kernel|cuda|\\bgpu\\b|compiler|hardware|silicon|firmware|robotics|autonomy|perception|computer vision"

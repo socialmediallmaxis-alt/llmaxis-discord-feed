@@ -86,6 +86,8 @@ class TitleFilter:
         self.exclude = c(cfg.get("exclude_title_keywords"))
         self.ai_co = c(cfg.get("ai_company_title_keywords"))
         self.weak = c(cfg.get("weak_title_keywords"))
+        self.non_dev = c(cfg.get("non_developer_title_keywords"))
+        self.ai_words = c(cfg.get("ai_context_keywords"))
         self.ai_context = re.compile(r"\bAI\b|\bLLMs?\b|\bML\b|machine learning", re.I)
 
     def __call__(self, title: str, ai_company: bool = False) -> bool:
@@ -94,6 +96,8 @@ class TitleFilter:
         if any(p.search(title) for p in self.include):
             return True
         if any(p.search(title) for p in self.weak) and (ai_company or self.ai_context.search(title)):
+            return True
+        if any(p.search(title) for p in self.non_dev) and any(p.search(title) for p in self.ai_words):
             return True
         return ai_company and any(p.search(title) for p in self.ai_co)
 
@@ -446,14 +450,15 @@ def main():
         fresh = kept
 
     # the same role listed once per city becomes one post with all its locations
-    key = lambda j: (j.company.strip().lower(), re.sub(r"\W+", " ", j.title).strip().lower())
-    recent_keys = {(r.get("company", "").strip().lower(), re.sub(r"\W+", " ", r.get("title", "")).strip().lower())
-                   for r in recent}
+    def key_of(company, title):
+        return (visa.norm_company(company), re.sub(r"\W+", " ", title or "").strip().lower())
+    key = lambda j: key_of(j.company, j.title)
+    recent_keys = {key_of(r.get("company", ""), r.get("title", "")) for r in recent}
     grouped, dupes = {}, 0
     for j in fresh:
         k = key(j)
         if k in recent_keys:
-            seen[j.id] = now            # already posted in the last 48 hours
+            seen[j.id] = now            # same role already posted in the last 7 days
             dupes += 1
         elif k in grouped:
             first = grouped[k]
@@ -501,7 +506,7 @@ def main():
     # housekeeping
     cutoff_seen = (now_utc() - timedelta(days=90)).isoformat()
     seen = {k: v for k, v in seen.items() if v >= cutoff_seen}
-    cutoff_recent = (now_utc() - timedelta(hours=48)).isoformat()
+    cutoff_recent = (now_utc() - timedelta(days=7)).isoformat()
     recent = [r for r in recent if r.get("alerted_at", "") >= cutoff_recent]
     last_run.update(ran)
 

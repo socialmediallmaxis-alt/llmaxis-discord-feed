@@ -40,10 +40,10 @@ jobs:
   # Non-developer AI roles a program graduate is eligible for: AI solutions /
   # sales / customer engineers, AI deployment & implementation consultants,
   # AI product & program managers, AI success managers, AI enablement and
-  # developer-advocate roles. They need an AI word in the title too.
+  # developer-advocate roles. Outside AI-first companies they also need an AI word in the title.
   non_developer_title_keywords:
     - "solutions? (architect|engineer|consultant|lead|specialist)"
-    - "sales engineer|customer engineer|technical solutions"
+    - "sales engineer|customer engineer|technical solutions|support engineer"
     - "(deployment|implementation) (consultant|manager|specialist|strategist|lead|engineer)"
     - "professional services|success manager|customer success"
     - "product manager|program manager|technical account manager"

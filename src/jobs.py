@@ -97,7 +97,7 @@ class TitleFilter:
             return True
         if any(p.search(title) for p in self.weak) and (ai_company or self.ai_context.search(title)):
             return True
-        if any(p.search(title) for p in self.non_dev) and any(p.search(title) for p in self.ai_words):
+        if any(p.search(title) for p in self.non_dev) and (ai_company or any(p.search(title) for p in self.ai_words)):
             return True
         return ai_company and any(p.search(title) for p in self.ai_co)
 

@@ -10,27 +10,52 @@ jobs:
   accept_plain_remote: true      # post jobs whose location says only "Remote"
   max_age_minutes: 30            # only post roles that went live in the last 30 minutes
 
-  # Only these role types are posted (case-insensitive, matched on the job title):
-  #   FDE: Forward Deployed Engineer roles
-  #   Gen AI: Generative AI / GenAI / LLM engineer roles
-  #   Agentic AI: AI agent and agentic roles
+  # Roles are matched to what the LLM Axis Gen AI & Agentic AI Program teaches
+  # (LLM apps, prompt engineering, RAG, memory, agents, MCP, LangChain/LangGraph,
+  # Streamlit/FastAPI, deployment) plus Forward Deployed Engineer roles.
+  # Case-insensitive, matched on the job title.
   ai_title_keywords:
+    # Forward Deployed Engineers
     - "forward[- ]deployed"
     - "\\bFDE\\b"
+    # Gen AI / LLM application development
     - "generative"
     - "\\bgen[- ]?ai\\b"
     - "\\bLLMs?\\b"
+    - "large language"
+    - "\\bAI (engineer|developer)\\b"
+    - "applied AI"
+    - "\\bAI (application|applications|product|software|solutions?|integration|automation|platform) (engineer|developer|architect)"
+    - "\\bRAG\\b"
+    - "retrieval[- ]augmented"
+    - "prompt engineer"
+    - "conversational AI"
+    - "langchain|langgraph"
+    - "\\bMCP\\b"
+    - "AI full[- ]?stack|full[- ]?stack AI"
+    # Agentic AI
     - "agentic"
+    - "multi[- ]agent"
+    - "AI agents?"
+  # "Agent" on its own only counts at AI-first companies or next to "AI"/"LLM",
+  # because elsewhere it often means security or support software.
+  weak_title_keywords:
     - "\\bagents?\\b"
   exclude_title_keywords:
-    - "account executive"
-    - "sales development"
-    - "\\bSDR\\b"
-    - "\\bBDR\\b"
-    - "recruiter"
-    - "paralegal"
+    # not engineering roles
+    - "account executive|sales|\\bSDR\\b|\\bBDR\\b|recruit|paralegal|legal|counsel"
+    - "marketing|customer success|go[- ]to[- ]market|\\bGTM\\b|partnership|finance|accountant"
+    - "designer|content|copywriter|policy|communications|analyst|product manage"
+    - "strategist|investment|delivery lead|deployment lead"
+    # roles above the program's level
+    - "\\b(staff|principal|distinguished|director|vp|vice president|head of|chief)\\b|\\bmanager\\b"
+    # model research and infrastructure (not taught in the program)
+    - "research|\\bPhD\\b|scientist|pre-?training|post-?training|fine-?tuning|reinforcement learning|\\bRL\\b"
+    - "inference|kernel|cuda|\\bgpu\\b|compiler|hardware|silicon|firmware|robotics|autonomy|perception|computer vision"
+    # AI training / data-labelling gigs
+    - "trainer|tutor|annotat|label(l)?ing|\\brater\\b|evaluator"
     # ordinary "agent" jobs that have nothing to do with AI
-    - "(customer|client|member|patient|support|service|insurance|real estate|travel|leasing|claims|call center|booking|ticket|sales|field|escrow|border|special) agents?"
+    - "(customer service|customer support|client service|member service|patient service|support|insurance|real estate|travel|leasing|claims|call center|booking|ticket|field|escrow|border|special) agents?"
     - "agents? (of record|associate)"
 
   # Left empty on purpose: AI-first companies also post only the roles above.

@@ -445,6 +445,28 @@ def main():
             log(f"skipped {too_old} new role(s) posted more than {max_age} minutes ago")
         fresh = kept
 
+    # the same role listed once per city becomes one post with all its locations
+    key = lambda j: (j.company.strip().lower(), re.sub(r"\W+", " ", j.title).strip().lower())
+    recent_keys = {(r.get("company", "").strip().lower(), re.sub(r"\W+", " ", r.get("title", "")).strip().lower())
+                   for r in recent}
+    grouped, dupes = {}, 0
+    for j in fresh:
+        k = key(j)
+        if k in recent_keys:
+            seen[j.id] = now            # already posted in the last 48 hours
+            dupes += 1
+        elif k in grouped:
+            first = grouped[k]
+            locs = [l.strip() for l in (first.location + "; " + j.location).split(";") if l.strip()]
+            first.location = "; ".join(dict.fromkeys(locs))
+            seen[j.id] = now
+            dupes += 1
+        else:
+            grouped[k] = j
+    if dupes:
+        log(f"merged {dupes} duplicate listing(s) of the same role")
+    fresh = list(grouped.values())
+
     fresh.sort(key=lambda j: j.posted or "")
     cap = jcfg.get("max_posts_per_run", 20)
     hide = set((cfg.get("visa") or {}).get("hide_statuses") or [])

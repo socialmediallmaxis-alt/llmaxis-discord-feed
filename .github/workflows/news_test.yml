@@ -1,0 +1,24 @@
+name: Test AI news digest
+
+on:
+  workflow_dispatch: {}    # run by hand; posts a 🧪 preview, saves nothing, sends no email
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Post a test AI news digest to Discord
+        working-directory: src
+        env:
+          DISCORD_WEBHOOK_AI_NEWS: ${{ secrets.DISCORD_WEBHOOK_AI_NEWS }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NEWS_TEST: "1"
+          NEWS_SECTIONS: ai_news
+        run: python news.py

@@ -214,5 +214,23 @@
   "url": "https://boards.greenhouse.io/robinhood/jobs/8488643?t=gh_src=&gh_jid=8488643",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": false,
+  "alerted_at": "2026-12-17T19:43:29.232643+00:00",
+  "company": "Samsara",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:samsara:8439071",
+  "location": "Remote - DC; Remote - NYC; Remote - SF Bay Area",
+  "note": null,
+  "posted": "2026-12-17T14:18:01-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:samsara",
+  "title": "Applied Product Manager, AI Agents",
+  "url": "https://www.samsara.com/company/careers/roles/8439071?gh_jid=8439071",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

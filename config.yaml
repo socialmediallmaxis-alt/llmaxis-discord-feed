@@ -178,8 +178,8 @@ jobs:
   # ── Free job APIs ──
   # Each runs no more often than every_minutes, to stay inside free limits.
   apis:
-    adzuna:                     # needs ADZUNA_APP_ID + ADZUNA_APP_KEY secrets (free signup)
-      enabled: true
+    adzuna:                     # turned off: Adzuna now needs a paid plan (no card added, so nothing is billed)
+      enabled: false
       every_minutes: 15
       searches:                 # 2 searches per check, so the free key's daily limit lasts
         - {what_or: "generative genai llm llms agentic agent agents"}

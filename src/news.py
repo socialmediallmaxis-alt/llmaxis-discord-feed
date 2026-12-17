@@ -6,6 +6,7 @@ are skipped (state/seen_news.json), so the digest never repeats itself.
 from __future__ import annotations
 
 import calendar
+import html
 import json
 import os
 import re
@@ -15,6 +16,7 @@ from zoneinfo import ZoneInfo
 import feedparser
 
 import emailer
+import common
 from common import (discord_post, load_config, load_state, log, now_utc,
                     save_state, session, trunc)
 
@@ -23,6 +25,15 @@ ET = ZoneInfo("America/New_York")
 
 def norm(title: str) -> str:
     return re.sub(r"[^a-z0-9 ]", "", title.lower())[:90]
+
+
+def first_sentences(text: str, limit: int) -> str:
+    """Up to `limit` characters, cut at a sentence end where possible."""
+    if len(text) <= limit:
+        return text
+    cut = text[:limit]
+    end = max(cut.rfind(". "), cut.rfind("! "), cut.rfind("? "))
+    return cut[: end + 1] if end > 60 else trunc(text, limit)
 
 
 def parse_feed(url: str) -> list[dict]:
@@ -42,7 +53,15 @@ def parse_feed(url: str) -> list[dict]:
             if " - " in title:
                 title, source = title.rsplit(" - ", 1)
             source = src.get("title", source)
+        summary = ""
+        if "news.google.com" not in url:   # Google News summaries only repeat the headline
+            summary = html.unescape(re.sub(r"<[^>]+>", " ", e.get("summary", "")))
+            summary = re.sub(r"\s+", " ", summary).strip()
+            summary = re.sub(r"\s*(The post .*|Read more.*|Continue reading.*)$", "", summary)
+            if norm(summary).startswith(norm(title)[:40]):
+                summary = ""
         items.append({"title": title.strip(), "link": e.link, "source": source.strip(),
+                      "summary": first_sentences(summary, 190),
                       "published": datetime.fromtimestamp(calendar.timegm(t), timezone.utc).isoformat()})
     return items
 
@@ -118,7 +137,8 @@ def section_embed(title: str, color: int, items: list[dict], date_label: str, fo
     lines = []
     for it in items:
         line = f"**[{trunc(it['title'], 180)}]({it['link']})**\n"
-        line += (f"{it['why']} · " if it.get("why") else "") + f"*{it['source']}*"
+        about = it.get("why") or it.get("summary")
+        line += (f"{about}\n" if about else "") + f"*{it['source']}*"
         lines.append(line)
     desc = "\n\n".join(lines) or "_No major stories in the last 24 hours._"
     e = {"title": f"{title} · {date_label}", "description": trunc(desc, 4000), "color": color,
@@ -133,19 +153,32 @@ def main():
     cfg = load_config()
     ncfg, dcfg = cfg["news"], cfg.get("digest", {})
     limit = ncfg.get("max_items_per_section", 6)
+    # NEWS_TEST=1: post a marked preview, save nothing, send no email
+    test = os.getenv("NEWS_TEST", "").lower() in ("1", "true", "yes")
+    only = [x.strip() for x in os.getenv("NEWS_SECTIONS", "").split(",") if x.strip()]
+    sections = {k: v for k, v in ncfg["sections"].items() if not only or k in only}
     seen: dict = load_state("seen_news.json", {})
 
     used: set = set()
-    candidates = {name: gather(sec, ncfg, seen, used) for name, sec in ncfg["sections"].items()}
+    candidates = {name: gather(sec, ncfg, seen, used) for name, sec in sections.items()}
     final = curate_with_claude(candidates, ncfg.get("ai_summary_model", "claude-haiku-5-5"), limit)
     if final is None:
         final = {k: v[:limit] for k, v in candidates.items()}
 
     date_label = datetime.now(ET).strftime("%a, %b %-d")
     form_url = dcfg.get("subscribe_form_url")
-    for name, sec in ncfg["sections"].items():
-        embed = section_embed(sec["title"], sec.get("color", 0x5865F2), final.get(name, []), date_label, form_url)
-        discord_post(os.getenv(sec["webhook_env"]), {"embeds": [embed]})
+    for name, sec in sections.items():
+        title = ("🧪 Test: " if test else "") + sec["title"]
+        embed = section_embed(title, sec.get("color", 0x5865F2), final.get(name, []), date_label, form_url)
+        hook = os.getenv(sec["webhook_env"])
+        if not hook and not common.DRY_RUN:
+            log(f"[{name}] {sec['webhook_env']} is not set, skipping this section")
+            continue
+        ok = discord_post(hook, {"embeds": [embed]})
+        log(f"[{name}] {'posted' if ok else 'FAILED'}: {len(final.get(name, []))} stories")
+    if test:
+        log("test mode: nothing saved, no email sent")
+        return
 
     now = now_utc().isoformat()
     for items in final.values():

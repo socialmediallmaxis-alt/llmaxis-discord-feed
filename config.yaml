@@ -8,6 +8,7 @@
 jobs:
   max_posts_per_run: 20          # leftovers post on the next run, so a busy day never floods the channel
   accept_plain_remote: true      # post jobs whose location says only "Remote"
+  max_age_minutes: 30            # only post roles that went live in the last 30 minutes
 
   # Only these role types are posted (case-insensitive, matched on the job title):
   #   FDE: Forward Deployed Engineer roles
@@ -40,60 +41,108 @@ jobs:
   #   e.g. job-boards.greenhouse.io/anthropic  -> anthropic
   #        jobs.lever.co/palantir             -> palantir
   #        jobs.ashbyhq.com/openai            -> openai
-  # ai_company: true  -> post all technical roles, not only AI-titled ones
   # h1b_name: "..."  -> the legal name in USCIS H-1B data, if it differs (e.g. Cursor -> Anysphere)
   companies:
     greenhouse:
-      - {slug: anthropic,   name: Anthropic,    ai_company: true}
-      - {slug: scaleai,     name: Scale AI,     ai_company: true}
-      - {slug: databricks,  name: Databricks}
-      - {slug: xai,         name: xAI,          ai_company: true}
-      - {slug: deepmind,    name: Google DeepMind, ai_company: true, h1b_name: Google}
-      - {slug: togetherai,  name: Together AI,  ai_company: true}
-      - {slug: gleanwork,   name: Glean,        ai_company: true}
-      - {slug: stripe,      name: Stripe}
-      - {slug: airbnb,      name: Airbnb}
-      - {slug: figma,       name: Figma}
-      - {slug: discord,     name: Discord}
-      - {slug: reddit,      name: Reddit}
-      - {slug: pinterest,   name: Pinterest}
-      - {slug: dropbox,     name: Dropbox}
-      - {slug: cloudflare,  name: Cloudflare}
-      - {slug: datadog,     name: Datadog}
-      - {slug: instacart,   name: Instacart}
-      - {slug: robinhood,   name: Robinhood}
-      - {slug: coinbase,    name: Coinbase}
-      - {slug: gitlab,      name: GitLab}
-      - {slug: mongodb,     name: MongoDB}
-      - {slug: samsara,     name: Samsara}
-      - {slug: brex,        name: Brex}
+      - {slug: anthropic, name: Anthropic, ai_company: true}
+      - {slug: scaleai, name: Scale AI, ai_company: true}
+      - {slug: databricks, name: Databricks}
+      - {slug: togetherai, name: Together AI, ai_company: true}
+      - {slug: gleanwork, name: Glean, ai_company: true}
+      - {slug: stripe, name: Stripe}
+      - {slug: airbnb, name: Airbnb}
+      - {slug: figma, name: Figma}
+      - {slug: discord, name: Discord}
+      - {slug: reddit, name: Reddit}
+      - {slug: pinterest, name: Pinterest}
+      - {slug: dropbox, name: Dropbox}
+      - {slug: cloudflare, name: Cloudflare}
+      - {slug: datadog, name: Datadog}
+      - {slug: instacart, name: Instacart}
+      - {slug: robinhood, name: Robinhood}
+      - {slug: coinbase, name: Coinbase}
+      - {slug: gitlab, name: GitLab}
+      - {slug: mongodb, name: MongoDB}
+      - {slug: samsara, name: Samsara}
+      - {slug: brex, name: Brex}
+      - {slug: cresta, name: Cresta, ai_company: true}
+      - {slug: observeai, name: "Observe.AI", ai_company: true}
+      - {slug: snorkelai, name: Snorkel AI, ai_company: true}
+      - {slug: labelbox, name: Labelbox, ai_company: true}
+      - {slug: assemblyai, name: AssemblyAI, ai_company: true}
+      - {slug: inflectionai, name: Inflection AI, ai_company: true}
+      - {slug: c3iot, name: C3 AI, ai_company: true}
+      - {slug: dataiku, name: Dataiku}
+      - {slug: dominodatalab, name: Domino Data Lab}
+      - {slug: turing, name: Turing}
+      - {slug: intercom, name: Intercom}
+      - {slug: klaviyo, name: Klaviyo}
+      - {slug: vercel, name: Vercel}
+      - {slug: elastic, name: Elastic}
+      - {slug: twilio, name: Twilio}
+      - {slug: zoominfo, name: ZoomInfo}
+      - {slug: pagerduty, name: PagerDuty}
+      - {slug: netskope, name: Netskope}
+      - {slug: zscaler, name: Zscaler}
+      - {slug: rubrik, name: Rubrik}
+      - {slug: purestorage, name: Pure Storage}
+      - {slug: fivetran, name: Fivetran}
+      - {slug: starburst, name: Starburst}
+      - {slug: attentive, name: Attentive}
+      - {slug: chime, name: Chime}
+      - {slug: sofi, name: SoFi}
+      - {slug: gusto, name: Gusto}
+      - {slug: toast, name: Toast}
+      - {slug: doordashusa, name: DoorDash}
+      - {slug: roblox, name: Roblox}
+      - {slug: nuro, name: Nuro}
+      - {slug: waymo, name: Waymo}
+      - {slug: andurilindustries, name: Anduril}
     lever:
-      - {slug: palantir,    name: Palantir}
-      - {slug: mistral,     name: Mistral AI,   ai_company: true}
-      - {slug: spotify,     name: Spotify}
-      - {slug: plaid,       name: Plaid}
+      - {slug: palantir, name: Palantir}
+      - {slug: outreach, name: Outreach}
+      - {slug: levelai, name: Level AI, ai_company: true}
+      - {slug: zoox, name: Zoox}
     ashby:
-      - {slug: openai,      name: OpenAI,       ai_company: true}
-      - {slug: cohere,      name: Cohere,       ai_company: true}
-      - {slug: perplexity,  name: Perplexity,   ai_company: true}
-      - {slug: elevenlabs,  name: ElevenLabs,   ai_company: true}
-      - {slug: langchain,   name: LangChain,    ai_company: true}
-      - {slug: harvey,      name: Harvey,       ai_company: true}
-      - {slug: sierra,      name: Sierra,       ai_company: true}
-      - {slug: anysphere,   name: Cursor (Anysphere), ai_company: true, h1b_name: Anysphere}
-      - {slug: decagon,     name: Decagon,      ai_company: true}
-      - {slug: replit,      name: Replit,       ai_company: true}
-      - {slug: notion,      name: Notion}
-      - {slug: ramp,        name: Ramp}
-      - {slug: linear,      name: Linear}
+      - {slug: openai, name: OpenAI, ai_company: true}
+      - {slug: cohere, name: Cohere, ai_company: true}
+      - {slug: perplexity, name: Perplexity, ai_company: true}
+      - {slug: elevenlabs, name: ElevenLabs, ai_company: true}
+      - {slug: langchain, name: LangChain, ai_company: true}
+      - {slug: harvey, name: Harvey, ai_company: true}
+      - {slug: sierra, name: Sierra, ai_company: true}
+      - {slug: decagon, name: Decagon, ai_company: true}
+      - {slug: replit, name: Replit, ai_company: true}
+      - {slug: notion, name: Notion}
+      - {slug: ramp, name: Ramp}
+      - {slug: linear, name: Linear}
+      - {slug: cognition, name: Cognition, ai_company: true}
+      - {slug: writer, name: Writer, ai_company: true}
+      - {slug: mercor, name: Mercor, ai_company: true}
+      - {slug: modal, name: Modal, ai_company: true}
+      - {slug: baseten, name: Baseten, ai_company: true}
+      - {slug: fireworks, name: Fireworks AI, ai_company: true}
+      - {slug: openrouter, name: OpenRouter, ai_company: true}
+      - {slug: magic, name: Magic, ai_company: true}
+      - {slug: lovable, name: Lovable, ai_company: true}
+      - {slug: deepgram, name: Deepgram, ai_company: true}
+      - {slug: livekit, name: LiveKit, ai_company: true}
+      - {slug: bland, name: Bland AI, ai_company: true}
+      - {slug: parloa, name: Parloa, ai_company: true}
+      - {slug: abridge, name: Abridge, ai_company: true}
+      - {slug: physicalintelligence, name: Physical Intelligence, ai_company: true}
+      - {slug: plaid, name: Plaid}
+      - {slug: sentry, name: Sentry}
 
   # ── Free job APIs ──
   # Each runs no more often than every_minutes, to stay inside free limits.
   apis:
     adzuna:                     # needs ADZUNA_APP_ID + ADZUNA_APP_KEY secrets (free signup)
       enabled: true
-      every_minutes: 60
-      queries: ["AI engineer", "machine learning engineer", "LLM", "generative AI"]
+      every_minutes: 15
+      searches:                 # 2 searches per check, so the free key's daily limit lasts
+        - {what_or: "generative genai llm llms agentic agent agents"}
+        - {what_phrase: "forward deployed"}
     usajobs:                    # needs USAJOBS_API_KEY + USAJOBS_EMAIL secrets (free signup)
       enabled: true
       every_minutes: 120

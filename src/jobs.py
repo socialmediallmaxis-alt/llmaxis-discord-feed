@@ -189,9 +189,10 @@ def fetch_adzuna(cfg: dict) -> list[Job]:
     if not (app_id and key):
         raise RuntimeError("ADZUNA_APP_ID / ADZUNA_APP_KEY not set")
     out = []
-    for q in cfg.get("queries", []):
+    searches = list(cfg.get("searches") or []) + [{"what": q} for q in cfg.get("queries") or []]
+    for search in searches:
         data = get_json("https://api.adzuna.com/v1/api/jobs/us/search/1", params={
-            "app_id": app_id, "app_key": key, "what": q, "max_days_old": 1,
+            "app_id": app_id, "app_key": key, **search, "max_days_old": 1,
             "sort_by": "date", "results_per_page": 50, "content-type": "application/json"})
         for j in data.get("results", []):
             out.append(Job(

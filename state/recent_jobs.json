@@ -340,5 +340,23 @@
   "url": "https://jobs.ashbyhq.com/openai/5bc13791-4083-4ad9-98a3-db868876ddec",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-18T13:48:31.821552+00:00",
+  "company": "OpenAI",
+  "country": null,
+  "h1b_name": null,
+  "id": "ab:openai:a433a2d5-dda5-434f-aae2-4675a90a0d3f",
+  "location": "San Francisco; Remote",
+  "note": null,
+  "posted": "2026-12-18T13:45:43.948+00:00",
+  "salary": "$207K \u2013 $335K \u2022 Offers Equity",
+  "source": "Company careers page",
+  "source_key": "ashby:openai",
+  "title": "Technical Program Manager, AI Infrastructure & Software Optimization",
+  "url": "https://jobs.ashbyhq.com/openai/a433a2d5-dda5-434f-aae2-4675a90a0d3f",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

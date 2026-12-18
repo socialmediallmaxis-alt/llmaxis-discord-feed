@@ -394,5 +394,23 @@
   "url": "https://job-boards.greenhouse.io/intercom/jobs/8501626",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-18T20:14:24.780901+00:00",
+  "company": "OpenAI",
+  "country": "United States",
+  "h1b_name": null,
+  "id": "ab:openai:a2e1c212-4512-4261-a653-73c22e38eea9",
+  "location": "San Francisco",
+  "note": null,
+  "posted": "2026-12-18T19:59:50.936+00:00",
+  "salary": "$234K \u2013 $335K \u2022 Offers Equity",
+  "source": "Company careers page",
+  "source_key": "ashby:openai",
+  "title": "Applied AI Delivery Lead (Spanish-Speaking) - San Francisco",
+  "url": "https://jobs.ashbyhq.com/openai/a2e1c212-4512-4261-a653-73c22e38eea9",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

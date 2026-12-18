@@ -358,5 +358,23 @@
   "url": "https://jobs.ashbyhq.com/openai/a433a2d5-dda5-434f-aae2-4675a90a0d3f",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-18T17:50:23.837979+00:00",
+  "company": "Anthropic",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:anthropic:5446014008",
+  "location": "San Francisco, CA",
+  "note": null,
+  "posted": "2026-12-18T12:47:41-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:anthropic",
+  "title": "Associate Applied AI, Rotational Program",
+  "url": "https://job-boards.greenhouse.io/anthropic/jobs/5446014008",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

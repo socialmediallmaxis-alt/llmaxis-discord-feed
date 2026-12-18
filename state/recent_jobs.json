@@ -376,5 +376,23 @@
   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5446014008",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": false,
+  "alerted_at": "2026-12-18T18:52:39.530502+00:00",
+  "company": "Intercom",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:intercom:8501626",
+  "location": "New York, New York",
+  "note": null,
+  "posted": "2026-12-18T13:51:57-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:intercom",
+  "title": "Senior AI Deployment Consultant",
+  "url": "https://job-boards.greenhouse.io/intercom/jobs/8501626",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

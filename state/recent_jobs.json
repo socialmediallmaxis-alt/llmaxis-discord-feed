@@ -322,5 +322,23 @@
   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5513317008",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-18T13:43:07.129310+00:00",
+  "company": "OpenAI",
+  "country": null,
+  "h1b_name": null,
+  "id": "ab:openai:5bc13791-4083-4ad9-98a3-db868876ddec",
+  "location": "San Francisco; Remote",
+  "note": null,
+  "posted": "2026-12-18T13:41:57.051+00:00",
+  "salary": "$207K \u2013 $335K \u2022 Offers Equity",
+  "source": "Company careers page",
+  "source_key": "ashby:openai",
+  "title": "Technical Program Manager, AI for Chip Design",
+  "url": "https://jobs.ashbyhq.com/openai/5bc13791-4083-4ad9-98a3-db868876ddec",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

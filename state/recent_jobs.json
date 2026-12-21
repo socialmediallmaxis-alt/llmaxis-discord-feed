@@ -520,5 +520,23 @@
   "url": "https://www.zoominfo.com/careers?gh_jid=8970797002",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-21T18:36:07.313834+00:00",
+  "company": "Anthropic",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:anthropic:5515594008",
+  "location": "New York City, NY; San Francisco, CA; Seattle, WA; Washington, DC",
+  "note": null,
+  "posted": "2026-12-21T13:31:28-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:anthropic",
+  "title": "Applied AI Architect, Public Sector (National Laboratories)",
+  "url": "https://job-boards.greenhouse.io/anthropic/jobs/5515594008",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

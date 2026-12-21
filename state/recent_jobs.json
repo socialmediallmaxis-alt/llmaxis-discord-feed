@@ -484,5 +484,23 @@
   "url": "https://jobs.ashbyhq.com/openai/e1b8fd3a-315c-4480-9105-98228093d429",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-21T14:38:27.798753+00:00",
+  "company": "Lovable",
+  "country": null,
+  "h1b_name": null,
+  "id": "ab:lovable:38ca4208-27ff-487e-b98e-6c8f7ed71cf6",
+  "location": "Remote",
+  "note": null,
+  "posted": "2026-12-21T14:36:33.134+00:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "ashby:lovable",
+  "title": "Technical Support Engineer (APAC)",
+  "url": "https://jobs.ashbyhq.com/lovable/38ca4208-27ff-487e-b98e-6c8f7ed71cf6",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

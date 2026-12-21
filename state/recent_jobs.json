@@ -502,5 +502,23 @@
   "url": "https://jobs.ashbyhq.com/lovable/38ca4208-27ff-487e-b98e-6c8f7ed71cf6",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": false,
+  "alerted_at": "2026-12-21T18:04:41.098993+00:00",
+  "company": "ZoomInfo",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:zoominfo:8970797002",
+  "location": "Bethesda, Maryland, United States; Vancouver, Washington, United States; Waltham, Massachusetts, United States",
+  "note": null,
+  "posted": "2026-12-21T13:02:23-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:zoominfo",
+  "title": "AI Automation Program Manager II",
+  "url": "https://www.zoominfo.com/careers?gh_jid=8970797002",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

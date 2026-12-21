@@ -556,5 +556,41 @@
   "url": "https://jobs.elastic.co/jobs?gh_jid=8486320&gh_jid=8486320",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-21T21:11:48.095358+00:00",
+  "company": "Anthropic",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:anthropic:5345085008",
+  "location": "Boston, MA; New York City, NY; San Francisco, CA | New York City, NY; Seattle, WA; Washington, DC",
+  "note": null,
+  "posted": "2026-12-21T16:10:49-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:anthropic",
+  "title": "Applied AI Architect, Healthcare & Life Sciences",
+  "url": "https://job-boards.greenhouse.io/anthropic/jobs/5345085008",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-21T21:11:48.095358+00:00",
+  "company": "Harvey",
+  "country": "USA",
+  "h1b_name": null,
+  "id": "ab:harvey:161de0e8-7def-4650-8205-7c8566489453",
+  "location": "New York",
+  "note": null,
+  "posted": "2026-12-21T21:09:45.130+00:00",
+  "salary": "$165K \u2013 $185K \u2022 Offers Equity \u2022 OTE 80/20",
+  "source": "Company careers page",
+  "source_key": "ashby:harvey",
+  "title": "Customer Success Manager, Enterprise Public Sector",
+  "url": "https://jobs.ashbyhq.com/harvey/161de0e8-7def-4650-8205-7c8566489453",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

@@ -538,5 +538,23 @@
   "url": "https://job-boards.greenhouse.io/anthropic/jobs/5515594008",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": false,
+  "alerted_at": "2026-12-21T20:20:14.999480+00:00",
+  "company": "Elastic",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:elastic:8486320",
+  "location": "United States",
+  "note": null,
+  "posted": "2026-12-21T15:16:29-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:elastic",
+  "title": "Senior AI Platform Engineer, RevTech Engineering",
+  "url": "https://jobs.elastic.co/jobs?gh_jid=8486320&gh_jid=8486320",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

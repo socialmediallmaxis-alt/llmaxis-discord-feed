@@ -646,5 +646,23 @@
   "url": "https://jobs.ashbyhq.com/harvey/2aaa1dab-b27a-4f4d-b4ac-ca8886d37411",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": false,
+  "alerted_at": "2026-12-22T18:17:02.057918+00:00",
+  "company": "Anduril",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:andurilindustries:5334800007",
+  "location": "Raleigh, North Carolina, United States",
+  "note": null,
+  "posted": "2026-12-22T13:13:45-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:andurilindustries",
+  "title": "Senior Forward Deployed Engineer, Production Technology",
+  "url": "https://boards.greenhouse.io/andurilindustries/jobs/5334800007?gh_jid=5334800007",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

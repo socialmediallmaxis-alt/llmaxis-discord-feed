@@ -628,5 +628,23 @@
   "url": "https://jobs.ashbyhq.com/lovable/ac61dda2-bff0-4f22-adca-a48b0b2f560c",
   "visa": "\u274c No visa sponsorship (stated in posting)",
   "visa_status": "no"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-22T18:11:54.849498+00:00",
+  "company": "Harvey",
+  "country": null,
+  "h1b_name": null,
+  "id": "ab:harvey:2aaa1dab-b27a-4f4d-b4ac-ca8886d37411",
+  "location": "Dallas; Remote",
+  "note": null,
+  "posted": "2026-12-22T18:09:22.597+00:00",
+  "salary": "$160K \u2013 $185K \u2022 Offers Equity \u2022 OTE 80/20",
+  "source": "Company careers page",
+  "source_key": "ashby:harvey",
+  "title": " Enterprise Customer Success Manager",
+  "url": "https://jobs.ashbyhq.com/harvey/2aaa1dab-b27a-4f4d-b4ac-ca8886d37411",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

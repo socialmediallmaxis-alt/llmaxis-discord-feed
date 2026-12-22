@@ -610,5 +610,23 @@
   "url": "https://job-boards.greenhouse.io/snorkelai/jobs/6304233004?gh_jid=6304233004",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-22T17:09:53.103575+00:00",
+  "company": "Lovable",
+  "country": null,
+  "h1b_name": null,
+  "id": "ab:lovable:ac61dda2-bff0-4f22-adca-a48b0b2f560c",
+  "location": "San Francisco ; New York City; Remote",
+  "note": null,
+  "posted": "2026-12-22T17:05:42.630+00:00",
+  "salary": "$181K \u2013 $246.5K \u2022 Offers Equity",
+  "source": "Company careers page",
+  "source_key": "ashby:lovable",
+  "title": "Solutions Architect",
+  "url": "https://jobs.ashbyhq.com/lovable/ac61dda2-bff0-4f22-adca-a48b0b2f560c",
+  "visa": "\u274c No visa sponsorship (stated in posting)",
+  "visa_status": "no"
  }
 ]

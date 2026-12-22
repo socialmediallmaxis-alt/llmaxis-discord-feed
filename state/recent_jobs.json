@@ -664,5 +664,23 @@
   "url": "https://instacart.careers/job/?gh_jid=8509099",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": false,
+  "alerted_at": "2026-12-22T22:47:26.368119+00:00",
+  "company": "Stripe",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:stripe:8506653",
+  "location": "Seattle, San Francisco, Remote",
+  "note": null,
+  "posted": "2026-12-22T17:46:23-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:stripe",
+  "title": "Forward-Deployed AI Accelerator (FDA)",
+  "url": "https://stripe.com/jobs/search?gh_jid=8506653",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

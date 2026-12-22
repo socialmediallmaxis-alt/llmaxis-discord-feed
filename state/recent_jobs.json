@@ -592,5 +592,23 @@
   "url": "https://jobs.ashbyhq.com/harvey/161de0e8-7def-4650-8205-7c8566489453",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-22T15:57:05.707980+00:00",
+  "company": "Snorkel AI",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:snorkelai:6304233004",
+  "location": "San Francisco, CA (Hybrid)",
+  "note": null,
+  "posted": "2026-12-22T10:56:01-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:snorkelai",
+  "title": "Technical Program Manager (TPM), Open Benchmarks",
+  "url": "https://job-boards.greenhouse.io/snorkelai/jobs/6304233004?gh_jid=6304233004",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

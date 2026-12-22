@@ -1,23 +1,5 @@
 [
  {
-  "ai_company": true,
-  "alerted_at": "2026-12-15T23:21:29.116109+00:00",
-  "company": "OpenAI",
-  "country": null,
-  "h1b_name": null,
-  "id": "ab:openai:795dbbc9-998d-4c9e-885a-5598553a186c",
-  "location": "San Francisco; Remote",
-  "note": null,
-  "posted": "2026-12-15T23:15:39.588+00:00",
-  "salary": "$347K \u2013 $445K \u2022 Offers Equity",
-  "source": "Company careers page",
-  "source_key": "ashby:openai",
-  "title": "Data Scientist, Forward Deployed Engineering",
-  "url": "https://jobs.ashbyhq.com/openai/795dbbc9-998d-4c9e-885a-5598553a186c",
-  "visa": "\u2754 Sponsorship not stated",
-  "visa_status": "unknown"
- },
- {
   "ai_company": false,
   "alerted_at": "2026-12-16T00:32:47.772219+00:00",
   "company": "Databricks",

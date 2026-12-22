@@ -664,5 +664,23 @@
   "url": "https://boards.greenhouse.io/andurilindustries/jobs/5334800007?gh_jid=5334800007",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-22T18:48:00.023362+00:00",
+  "company": "Anthropic",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:anthropic:5472099008",
+  "location": "Boston, MA; New York City, NY; San Francisco, CA; Washington, DC",
+  "note": null,
+  "posted": "2026-12-22T13:45:32-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:anthropic",
+  "title": "Applied AI Architect, Financial Institutions (FSI)",
+  "url": "https://job-boards.greenhouse.io/anthropic/jobs/5472099008",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

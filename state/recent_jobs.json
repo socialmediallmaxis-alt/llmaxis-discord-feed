@@ -1,23 +1,5 @@
 [
  {
-  "ai_company": true,
-  "alerted_at": "2026-12-16T09:32:05.372425+00:00",
-  "company": "ElevenLabs",
-  "country": null,
-  "h1b_name": null,
-  "id": "ab:elevenlabs:945abd50-09e6-4adb-b59b-0f0d17b9d507",
-  "location": "United States; Poland; Warsaw; United Kingdom; Remote",
-  "note": null,
-  "posted": "2026-12-16T09:22:55.002+00:00",
-  "salary": null,
-  "source": "Company careers page",
-  "source_key": "ashby:elevenlabs",
-  "title": "Product Marketing - Agents",
-  "url": "https://jobs.ashbyhq.com/ElevenLabs/945abd50-09e6-4adb-b59b-0f0d17b9d507",
-  "visa": "\u2754 Sponsorship not stated",
-  "visa_status": "unknown"
- },
- {
   "ai_company": false,
   "alerted_at": "2026-12-16T18:21:45.951192+00:00",
   "company": "Robinhood",

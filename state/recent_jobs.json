@@ -502,5 +502,41 @@
   "url": "https://stripe.com/jobs/search?gh_jid=8506653",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": false,
+  "alerted_at": "2026-12-23T20:35:01.968760+00:00",
+  "company": "Anduril",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:andurilindustries:5336183007",
+  "location": "Waltham, Massachusetts, United States",
+  "note": null,
+  "posted": "2026-12-23T15:30:30-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:andurilindustries",
+  "title": "Forward Deployed Engineer",
+  "url": "https://boards.greenhouse.io/andurilindustries/jobs/5336183007?gh_jid=5336183007",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
+ },
+ {
+  "ai_company": false,
+  "alerted_at": "2026-12-23T20:35:01.968760+00:00",
+  "company": "Robinhood",
+  "country": null,
+  "h1b_name": null,
+  "id": "gh:robinhood:8507819",
+  "location": "Menlo Park, CA; New York, NY",
+  "note": null,
+  "posted": "2026-12-23T15:31:16-05:00",
+  "salary": null,
+  "source": "Company careers page",
+  "source_key": "greenhouse:robinhood",
+  "title": "Senior Software Engineer, Agentic Apps",
+  "url": "https://boards.greenhouse.io/robinhood/jobs/8507819?t=gh_src=&gh_jid=8507819",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

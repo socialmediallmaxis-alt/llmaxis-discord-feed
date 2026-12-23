@@ -1,23 +1,5 @@
 [
  {
-  "ai_company": false,
-  "alerted_at": "2026-12-16T01:44:04.898979+00:00",
-  "company": "Databricks",
-  "country": null,
-  "h1b_name": null,
-  "id": "gh:databricks:8984921002",
-  "location": "Atlanta, Georgia; Austin, Texas; Bellevue, Washington; Boston, Massachusetts; Chicago, Illinois; Dallas, Texas; Denver, Colorado; Los Angeles, California; Mountain View, California; New York City, New York; Remote - California; San Francisco, California; Seattle, Washington",
-  "note": null,
-  "posted": "2026-12-15T20:37:45-05:00",
-  "salary": null,
-  "source": "Company careers page",
-  "source_key": "greenhouse:databricks",
-  "title": "Forward Deployed Engineer",
-  "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8984921002",
-  "visa": "\u2754 Sponsorship not stated",
-  "visa_status": "unknown"
- },
- {
   "ai_company": true,
   "alerted_at": "2026-12-16T09:32:05.372425+00:00",
   "company": "ElevenLabs",

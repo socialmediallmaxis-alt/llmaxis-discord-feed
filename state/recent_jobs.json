@@ -1,24 +1,6 @@
 [
  {
   "ai_company": false,
-  "alerted_at": "2026-12-16T18:21:45.951192+00:00",
-  "company": "Robinhood",
-  "country": null,
-  "h1b_name": null,
-  "id": "gh:robinhood:8488643",
-  "location": "Menlo Park, CA",
-  "note": null,
-  "posted": "2026-12-16T12:51:59-05:00",
-  "salary": null,
-  "source": "Company careers page",
-  "source_key": "greenhouse:robinhood",
-  "title": "Senior Software Engineer, Agentic Trading.",
-  "url": "https://boards.greenhouse.io/robinhood/jobs/8488643?t=gh_src=&gh_jid=8488643",
-  "visa": "\u2754 Sponsorship not stated",
-  "visa_status": "unknown"
- },
- {
-  "ai_company": false,
   "alerted_at": "2026-12-17T19:43:29.232643+00:00",
   "company": "Samsara",
   "country": null,

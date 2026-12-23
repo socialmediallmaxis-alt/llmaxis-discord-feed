@@ -538,5 +538,23 @@
   "url": "https://boards.greenhouse.io/robinhood/jobs/8507819?t=gh_src=&gh_jid=8507819",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-23T23:20:05.740012+00:00",
+  "company": "Writer",
+  "country": null,
+  "h1b_name": null,
+  "id": "ab:writer:1b44dea5-0db2-400c-813f-4e09bfad342b",
+  "location": "San Francisco, CA; Seattle, WA; Remote",
+  "note": null,
+  "posted": "2026-12-23T23:17:12.039+00:00",
+  "salary": "$124.8K \u2013 $220.1K \u2022 Offers Equity \u2022 Offers Commission \u2022 Multiple Ranges",
+  "source": "Company careers page",
+  "source_key": "ashby:writer",
+  "title": "AI transformation lead (West)",
+  "url": "https://jobs.ashbyhq.com/WRITER/1b44dea5-0db2-400c-813f-4e09bfad342b",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]

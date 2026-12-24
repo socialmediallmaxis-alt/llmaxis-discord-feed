@@ -1,24 +1,6 @@
 [
  {
   "ai_company": true,
-  "alerted_at": "2026-12-17T23:00:58.318287+00:00",
-  "company": "Anthropic",
-  "country": null,
-  "h1b_name": null,
-  "id": "gh:anthropic:5513317008",
-  "location": "San Francisco, CA | New York City, NY",
-  "note": null,
-  "posted": "2026-12-17T17:58:51-05:00",
-  "salary": null,
-  "source": "Company careers page",
-  "source_key": "greenhouse:anthropic",
-  "title": "Program Manager, Security GRC",
-  "url": "https://job-boards.greenhouse.io/anthropic/jobs/5513317008",
-  "visa": "\u2754 Sponsorship not stated",
-  "visa_status": "unknown"
- },
- {
-  "ai_company": true,
   "alerted_at": "2026-12-18T13:43:07.129310+00:00",
   "company": "OpenAI",
   "country": null,

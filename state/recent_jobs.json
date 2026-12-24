@@ -1,23 +1,5 @@
 [
  {
-  "ai_company": true,
-  "alerted_at": "2026-12-17T20:49:36.954962+00:00",
-  "company": "OpenAI",
-  "country": "United States",
-  "h1b_name": null,
-  "id": "ab:openai:9a625bed-2432-43c2-a31e-05e862633819",
-  "location": "San Francisco",
-  "note": null,
-  "posted": "2026-12-17T20:19:01.402+00:00",
-  "salary": "$180K \u2013 $260K \u2022 Offers Equity",
-  "source": "Company careers page",
-  "source_key": "ashby:openai",
-  "title": "AI Support Engineer, Ads - San Francisco",
-  "url": "https://jobs.ashbyhq.com/openai/9a625bed-2432-43c2-a31e-05e862633819",
-  "visa": "\u2754 Sponsorship not stated",
-  "visa_status": "unknown"
- },
- {
   "ai_company": false,
   "alerted_at": "2026-12-17T21:42:45.814455+00:00",
   "company": "Notion",

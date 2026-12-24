@@ -1,24 +1,6 @@
 [
  {
   "ai_company": true,
-  "alerted_at": "2026-12-17T22:34:27.270908+00:00",
-  "company": "OpenAI",
-  "country": null,
-  "h1b_name": null,
-  "id": "ab:openai:1feb4383-2671-43f1-8ab6-6b06e63104ef",
-  "location": "San Francisco; New York City; Remote",
-  "note": null,
-  "posted": "2026-12-17T22:28:13.216+00:00",
-  "salary": "$207K \u2013 $294K \u2022 Offers Equity",
-  "source": "Company careers page",
-  "source_key": "ashby:openai",
-  "title": "Deployment Lead, Cyber",
-  "url": "https://jobs.ashbyhq.com/openai/1feb4383-2671-43f1-8ab6-6b06e63104ef",
-  "visa": "\u2754 Sponsorship not stated",
-  "visa_status": "unknown"
- },
- {
-  "ai_company": true,
   "alerted_at": "2026-12-17T23:00:58.318287+00:00",
   "company": "Anthropic",
   "country": null,

@@ -1,23 +1,5 @@
 [
  {
-  "ai_company": false,
-  "alerted_at": "2026-12-17T21:42:45.814455+00:00",
-  "company": "Notion",
-  "country": null,
-  "h1b_name": null,
-  "id": "ab:notion:f1c9385c-3be2-4f91-afdf-dadf302b5fe5",
-  "location": "San Francisco, California; New York, New York; Remote",
-  "note": null,
-  "posted": "2026-12-17T21:41:08.363+00:00",
-  "salary": null,
-  "source": "Company careers page",
-  "source_key": "ashby:notion",
-  "title": "Applied AI Architect, Enterprise",
-  "url": "https://jobs.ashbyhq.com/notion/f1c9385c-3be2-4f91-afdf-dadf302b5fe5",
-  "visa": "\u2754 Sponsorship not stated",
-  "visa_status": "unknown"
- },
- {
   "ai_company": true,
   "alerted_at": "2026-12-17T22:29:17.173831+00:00",
   "company": "OpenAI",

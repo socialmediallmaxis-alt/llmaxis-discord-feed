@@ -1,24 +1,6 @@
 [
  {
   "ai_company": true,
-  "alerted_at": "2026-12-18T21:31:27.697181+00:00",
-  "company": "OpenAI",
-  "country": null,
-  "h1b_name": null,
-  "id": "ab:openai:e1b8fd3a-315c-4480-9105-98228093d429",
-  "location": "San Francisco; Remote",
-  "note": null,
-  "posted": "2026-12-18T21:27:10.371+00:00",
-  "salary": "$216K \u2013 $240K \u2022 Offers Equity",
-  "source": "Company careers page",
-  "source_key": "ashby:openai",
-  "title": "Technical Systems Program Manager, Support",
-  "url": "https://jobs.ashbyhq.com/openai/e1b8fd3a-315c-4480-9105-98228093d429",
-  "visa": "\u2754 Sponsorship not stated",
-  "visa_status": "unknown"
- },
- {
-  "ai_company": true,
   "alerted_at": "2026-12-21T14:38:27.798753+00:00",
   "company": "Lovable",
   "country": null,

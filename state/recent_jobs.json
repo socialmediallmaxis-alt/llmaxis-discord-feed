@@ -124,5 +124,23 @@
   "url": "https://jobs.ashbyhq.com/WRITER/ee1899eb-c7fd-4d40-bcc0-2be56fb42964",
   "visa": "\u2754 Sponsorship not stated",
   "visa_status": "unknown"
+ },
+ {
+  "ai_company": true,
+  "alerted_at": "2026-12-29T20:52:25.657337+00:00",
+  "company": "Mercor",
+  "country": "United States",
+  "h1b_name": null,
+  "id": "ab:mercor:a495c527-42e9-4390-b41b-2aed292adf9c",
+  "location": "San Francisco",
+  "note": null,
+  "posted": "2026-12-29T20:48:33.767+00:00",
+  "salary": "$240K \u2013 $300K \u2022 Offers Equity",
+  "source": "Company careers page",
+  "source_key": "ashby:mercor",
+  "title": "Sales Enablement Lead",
+  "url": "https://jobs.ashbyhq.com/mercor/a495c527-42e9-4390-b41b-2aed292adf9c",
+  "visa": "\u2754 Sponsorship not stated",
+  "visa_status": "unknown"
  }
 ]
